@@ -12,7 +12,7 @@ Long chats are cut down to a summary. "Compaction done" in the log says nothing 
 
 - Search the log for "compact", "compress" and "summary", and list duration and result for each run
 - Take five exact facts from before the compaction (a path, a date, an amount, a commit, a rule from the person) and look for them in the summary
-- On Hermes, [lost-in-compaction](https://github.com/jaksoncompany888-stack/lost-in-compaction) does this for you with `/lost`
+- On Hermes, [lost-in-compaction](https://github.com/klava-agent/lost-in-compaction) does this for you with `/lost`
 
 ## Fix
 
