@@ -25,7 +25,8 @@ _ERROR = re.compile(r"\b(error|failed|failure|traceback|exception|denied|refused
 _CALM = re.compile(r"\b(INFO|DEBUG)\b")
 _NOISE = (
     (re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d\S*|\b\d\d:\d\d:\d\d\S*"), ""),
-    (re.compile(r"(?i)\b(token|key|secret|password|passwd|authorization|bearer)\b([\"']?\s*[:=]\s*|\s+)\S+"), r"\1 <hidden>"),
+    (re.compile(r"""(?i)([\w-]{0,40}(?:token|key|secret|password|passwd|authorization|bearer)[\w-]{0,40})(?:["']?\s*[:=]\s*|\s+)"""
+                r"""(?:(?:bearer|basic|token)\s+)?(?:"[^"]*"|'[^']*'|\S+)"""), r"\1 <hidden>"),
     (re.compile(r"://[^/\s@]+@"), "://<hidden>@"),
     (re.compile(r"\b[\w-]{20,}\b"), "<id>"),
     (re.compile(r"\b0x[0-9a-f]+\b|\b\d+\b", re.I), "N"),
@@ -179,7 +180,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for status, check, detail, reference in found:
             more = f"  -> references/{reference}.md" if status in (PROBLEM, NOTE) else ""
-            print(f"{status:8} {check}: {detail}{more}")
+            line = f"{status:8} {check}: {detail}{more}"
+            print("".join(c if c.isprintable() else "?" for c in line))  # log text must not drive the terminal
     return 1 if any(row[0] == PROBLEM for row in found) else 0
 
 

@@ -4,6 +4,7 @@ import os
 import sqlite3
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -128,7 +129,27 @@ class LogTests(Base):
             self.assertNotIn(secret, detail)
 
 
+class MaskTests(unittest.TestCase):
+    def test_common_credential_shapes(self):
+        for line in ("DB_PASSWORD=hunter2", "api_key=hunter2", "access_token: hunter2", "Authorization: Bearer hunter2",
+                     "Authorization: Basic hunter2", 'password="open hunter2"', "'secret': 'my hunter2'"):
+            self.assertNotIn("hunter2", T.normalize("ERROR " + line), line)
+
+    def test_long_line_is_fast(self):
+        start = time.monotonic()
+        T.normalize("ERROR " + "key-" * 20000)
+        self.assertLess(time.monotonic() - start, 2)
+
+
 class CommandTests(Base):
+    def test_control_characters_do_not_reach_the_terminal(self):
+        log = self.put("esc.log", "ERROR \x1b]0;owned\x07 broken\n" * 20)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            T.main(["--log", str(log)])
+        self.assertIn("broken", out.getvalue())
+        self.assertNotIn("\x1b", out.getvalue())
+
     def test_exit_code_and_json(self):
         log = self.put("a.log", "Error: boom\n" * 20)
         out = io.StringIO()
