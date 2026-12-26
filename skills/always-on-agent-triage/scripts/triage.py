@@ -23,12 +23,10 @@ _TAIL = 4_000_000
 _ERROR = re.compile(r"\b(error|failed|failure|traceback|exception|denied|refused|timed? ?out|no such file"
                     r"|not found|cannot|unable)\b", re.I)
 _CALM = re.compile(r"\b(INFO|DEBUG)\b")
-_KEY = r"(?i)([\w-]{0,40}(?:token|key|secret|password|passwd|authorization|bearer)[\w-]{0,40})"
-_VALUE = r"""(?:(?:bearer|basic|token)\s+)?(?:"[^"]*"|'[^']*'|\S+)"""
 _NOISE = (
     (re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d\S*|\b\d\d:\d\d:\d\d\S*"), ""),
-    (re.compile(_KEY + r"[\"']?\s*[:=]\s*" + _VALUE), r"\1 <hidden>"),  # assignments first: "secret key: value"
-    (re.compile(_KEY + r"\s+" + _VALUE), r"\1 <hidden>"),
+    # Guessing where a secret ends leaks some of them, so the rest of the line goes.
+    (re.compile(r"(?i)(token|key(?!error)|secret|passw|authorization|bearer|credential).*", re.S), r"\1 <hidden>"),
     (re.compile(r"://[^/\s@]+@"), "://<hidden>@"),
     (re.compile(r"\b[\w-]{20,}\b"), "<id>"),
     (re.compile(r"\b0x[0-9a-f]+\b|\b\d+\b", re.I), "N"),
