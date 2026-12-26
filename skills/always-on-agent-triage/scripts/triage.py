@@ -23,10 +23,9 @@ _TAIL = 4_000_000
 _ERROR = re.compile(r"\b(error|failed|failure|traceback|exception|denied|refused|timed? ?out|no such file"
                     r"|not found|cannot|unable)\b", re.I)
 _CALM = re.compile(r"\b(INFO|DEBUG)\b")
+_SECRET = re.compile(r"token|key(?!error)|secret|passw|authorization|bearer|credential", re.I)
 _NOISE = (
     (re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d\S*|\b\d\d:\d\d:\d\d\S*"), ""),
-    # Guessing where a secret ends leaks some of them, so the rest of the line goes.
-    (re.compile(r"(?i)(token|key(?!error)|secret|passw|authorization|bearer|credential).*", re.S), r"\1 <hidden>"),
     (re.compile(r"://[^/\s@]+@"), "://<hidden>@"),
     (re.compile(r"\b[\w-]{20,}\b"), "<id>"),
     (re.compile(r"\b0x[0-9a-f]+\b|\b\d+\b", re.I), "N"),
@@ -128,6 +127,9 @@ def check_db(path: Path, deep: bool = False) -> list[tuple]:
 
 
 def normalize(line: str) -> str:
+    # Guessing where a secret starts or ends leaks parts of it: drop the whole word and the rest of the line.
+    if found := _SECRET.search(line):
+        line = line[:max(line.rfind(c, 0, found.start()) for c in " \t") + 1] + "<hidden>"
     for pattern, new in _NOISE:
         line = pattern.sub(new, line)
     return line.strip()[:160]

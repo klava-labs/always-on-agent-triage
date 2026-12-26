@@ -134,7 +134,7 @@ class MaskTests(unittest.TestCase):
         for line in ("DB_PASSWORD=hunter2", "api_key=hunter2", "access_token: hunter2", "Authorization: Bearer hunter2",
                      "Authorization: Basic hunter2", 'password="open hunter2"', "'secret': 'my hunter2'",
                      "secret key: hunter2", "bearer token: hunter2", "key password: hunter2", "token hunter2", r'password="a\"b hunter2"',
-                     "KeyError password: hunter2", "tokenizer secret: hunter2"):
+                     "KeyError password: hunter2", "tokenizer secret: hunter2", "https://bob:hunter2token99@host/ refused", "hunter2key"):
             self.assertNotIn("hunter2", T.normalize("ERROR " + line), line)
 
     def test_long_line_is_fast(self):
