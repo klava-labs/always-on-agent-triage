@@ -22,13 +22,13 @@ PROBLEM  log agent.log: 103 times: ERROR cd: /tmp/work: No such file or director
 Any agent that supports skills (Claude Code, Codex, Cursor and others):
 
 ```bash
-npx skills add klava-agent/always-on-agent-triage
+npx skills add klava-labs/always-on-agent-triage
 ```
 
 Hermes Agent:
 
 ```bash
-hermes skills install klava-agent/always-on-agent-triage/skills/always-on-agent-triage
+hermes skills install klava-labs/always-on-agent-triage/skills/always-on-agent-triage
 ```
 
 Or skip the skill and run [`triage.py`](skills/always-on-agent-triage/scripts/triage.py) on its own. It is one file with no dependencies.
@@ -46,7 +46,7 @@ Or skip the skill and run [`triage.py`](skills/always-on-agent-triage/scripts/tr
 
 ## Where it comes from
 
-One personal agent, eight months, a lot of repairs. The stories are in [ai-agent-postmortems](https://github.com/klava-agent/ai-agent-postmortems). The numbers in the skill are from that one agent, so treat them as examples, not as thresholds.
+One personal agent, eight months, a lot of repairs. The stories are in [ai-agent-postmortems](https://github.com/klava-labs/ai-agent-postmortems). The numbers in the skill are from that one agent, so treat them as examples, not as thresholds.
 
 If you run Hermes and want its own health checks as well, see [hermes-guide](https://github.com/iap/hermes-guide). It goes deeper into Hermes itself.
 
