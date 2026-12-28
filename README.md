@@ -67,4 +67,4 @@ A failure that fooled you is welcome as an issue: what you saw, what it was, how
 python3 -m unittest discover -s tests
 ```
 
-MIT. Built by Jacob Koshelev with two AI agents, Klava and Claude.
+MIT. Built by Jacob Koshelev.
